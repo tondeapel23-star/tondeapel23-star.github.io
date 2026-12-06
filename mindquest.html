@@ -1,212 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy — MindQuest – Brain & Logic</title>
-    <style>
-        :root {
-            --bg-color: #070e22;
-            --card-bg: #0f1d3a;
-            --accent-cyan: #38bdf8;
-            --accent-gold: #fbbf24;
-            --text-main: #f1f5f9;
-            --text-muted: #94a3b8;
-            --border-color: #1e3a5f;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            max-width: 860px;
-            margin: 40px auto;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 36px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-        }
-        .header {
-            text-align: center;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 24px;
-            margin-bottom: 28px;
-        }
-        .header h1 {
-            color: var(--accent-cyan);
-            margin: 0 0 8px 0;
-            font-size: 28px;
-        }
-        .header .meta {
-            color: var(--accent-gold);
-            font-size: 14px;
-            font-weight: bold;
-        }
-        .lang-switch {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin-top: 16px;
-        }
-        .lang-btn {
-            background: #172554;
-            color: #fff;
-            border: 1px solid var(--accent-cyan);
-            border-radius: 8px;
-            padding: 8px 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .lang-btn:hover, .lang-btn.active {
-            background: var(--accent-cyan);
-            color: #070e22;
-        }
-        h2 {
-            color: var(--accent-gold);
-            font-size: 20px;
-            border-bottom: 1px solid rgba(251, 191, 36, 0.2);
-            padding-bottom: 6px;
-            margin-top: 32px;
-        }
-        p, li {
-            color: #cbd5e1;
-            font-size: 15px;
-        }
-        ul {
-            padding-left: 20px;
-        }
-        li {
-            margin-bottom: 8px;
-        }
-        .highlight-box {
-            background: rgba(56, 189, 248, 0.08);
-            border-left: 4px solid var(--accent-cyan);
-            padding: 14px 18px;
-            border-radius: 0 8px 8px 0;
-            margin: 20px 0;
-        }
-        a {
-            color: var(--accent-cyan);
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        .hidden {
-            display: none;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — MindQuest International</title>
+  <style>
+    :root { --bg:#070E22; --card:#111C38; --cyan:#00F5D4; --gold:#FFD700; --text:#E2E8F0; --muted:#94A3B8; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 28px 18px 60px; }
+    header { background: linear-gradient(135deg,#111C38,#172554); border:1px solid rgba(0,245,212,.35); border-radius: 18px; padding: 24px; margin-bottom: 20px; }
+    h1 { margin:0 0 6px; color: var(--gold); font-size: 1.7rem; }
+    .meta { color: var(--cyan); font-size: .92rem; font-weight: 600; }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+    .tab { background:#0A142B; color:#CBD5E1; border:1px solid #283C63; border-radius:10px; padding:7px 12px; cursor:pointer; font-weight:700; font-size:.85rem; }
+    .tab.active { background: var(--cyan); color:#070E22; border-color: var(--cyan); }
+    .card { background: var(--card); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:22px; margin-bottom:16px; }
+    h2 { color: var(--cyan); font-size:1.15rem; margin-top:0; }
+    a { color: var(--gold); }
+    .lang-section { display:none; }
+    .lang-section.active { display:block; }
+    footer { text-align:center; color: var(--muted); font-size:.85rem; margin-top:26px; }
+  </style>
 </head>
 <body>
-
-<div class="container">
-    <div class="header">
-        <h1>MindQuest – Brain & Logic</h1>
-        <div class="meta" id="header-meta">Official Privacy Policy • Effective Date: November 14, 2026</div>
-        <div class="lang-switch">
-            <button class="lang-btn active" id="btn-en" onclick="setLang('en')">🇬🇧 English</button>
-            <button class="lang-btn" id="btn-ro" onclick="setLang('ro')">🇷🇴 Română</button>
-        </div>
+<div class="wrap">
+  <header>
+    <h1>MindQuest International — Privacy Policy</h1>
+    <div class="meta">Package: com.luigy.mindquest • Effective Date: December 6, 2026 • Offline-First App</div>
+    <div class="tabs">
+      <button class="tab active" onclick="showLang('en', this)">🇬🇧 EN</button>
+      <button class="tab" onclick="showLang('ro', this)">🇷🇴 RO</button>
+      <button class="tab" onclick="showLang('de', this)">🇩🇪 DE</button>
+      <button class="tab" onclick="showLang('fr', this)">🇫🇷 FR</button>
+      <button class="tab" onclick="showLang('es', this)">🇪🇸 ES</button>
+      <button class="tab" onclick="showLang('it', this)">🇮🇹 IT</button>
+      <button class="tab" onclick="showLang('pt', this)">🇵🇹 PT</button>
     </div>
+  </header>
 
-    <!-- ENGLISH VERSION -->
-    <div id="content-en">
-        <div class="highlight-box">
-            <strong>Key Summary:</strong> MindQuest operates 100% offline for puzzle gameplay. We do not collect, sell, or store your personal identity on any custom servers. Game progress stays on your device. Advertising is safely managed through official Google AdMob with GDPR/UMP consent controls.
-        </div>
+  <section id="lang-en" class="lang-section active">
+    <div class="card"><h2>1. Overview & No Account Required</h2><p>MindQuest International (<strong>com.luigy.mindquest</strong>) is an offline-first brain training, trivia, and word discovery application. We do not require registration, accounts, names, emails, or personal profiles. All game progress, MindQuest IQ scores, streaks, language/region preferences, and backup codes are stored locally on your device.</p></div>
+    <div class="card"><h2>2. Advertising & Consent (Google AdMob & UMP)</h2><p>To keep MindQuest free, we display Google AdMob ads (non-intrusive menu banners, occasional between-round interstitials, and optional rewarded video ads). In the EEA, UK, and Switzerland, Google's User Messaging Platform (UMP) asks for your consent preferences, which you can update anytime in <em>Settings → Privacy Preferences</em>. Google AdMob may process device advertising IDs, approximate location, and diagnostics in accordance with <a href="https://policies.google.com/privacy" target="_blank">Google's Privacy Policy</a>.</p></div>
+    <div class="card"><h2>3. Google Play In-App Review</h2><p>MindQuest uses the official Google Play In-App Review API to occasionally invite players to rate the app. No personal data is collected by us during this flow.</p></div>
+    <div class="card"><h2>4. Children's Privacy & Data Deletion</h2><p>We do not knowingly collect personal information from children under 13 (or the applicable digital consent age in your country). Since all gameplay data is stored locally on your device, you can erase all progress anytime via <em>Settings → Reset Progress</em> or by uninstalling the app.</p></div>
+    <div class="card"><h2>5. Contact</h2><p>For privacy inquiries, contact the developer via the Google Play Store developer contact email listed on the MindQuest app page.</p></div>
+  </section>
 
-        <h2>1. Information We Store Locally</h2>
-        <p>To provide a persistent puzzle experience, the following progress data is stored <strong>locally on your Android device</strong> via <code>SharedPreferences</code>:</p>
-        <ul>
-            <li>Completed level IDs across all 4 categories (Logic, Trivia, Riddles, Sorting);</li>
-            <li>Earned gold stars, coins, XP points, and available hints;</li>
-            <li>Active daily streak, claimed free streak shields, and unlocked themes;</li>
-            <li>Custom preferences (English/Romanian language, sound effects, haptic vibrations, large text).</li>
-        </ul>
-        <p>This data never leaves your device and can be erased at any time via <em>Settings &gt; Reset &amp; Restart All Progress</em> or by uninstalling the app.</p>
+  <section id="lang-ro" class="lang-section">
+    <div class="card"><h2>1. Prezentare generală și lipsa conturilor</h2><p>MindQuest International (<strong>com.luigy.mindquest</strong>) este o aplicație offline-first de cultură generală, logică și descoperire de cuvinte. Nu solicităm crearea unui cont, nume, e-mail sau date personale. Tot progresul, scorul MindQuest IQ, seria zilnică, preferințele de limbă/țară și codurile de backup sunt salvate exclusiv local pe dispozitivul tău.</p></div>
+    <div class="card"><h2>2. Publicitate și Consimțământ GDPR (Google AdMob & UMP)</h2><p>Pentru a menține aplicația gratuită, afișăm reclame Google AdMob (bannere discrete în meniuri, interstitiale ocazionale între runde și reclame video cu recompensă 100% opționale). În SEE, UK și Elveția folosim platforma oficială Google UMP pentru gestionarea consimțământului, pe care îl poți modifica oricând din <em>Setări → Preferințe confidențialitate</em>. Vezi <a href="https://policies.google.com/privacy" target="_blank">Politica Google</a>.</p></div>
+    <div class="card"><h2>3. Recenzii Google Play</h2><p>Folosim API-ul oficial Google Play In-App Review rar și neintruziv. Nu colectăm date personale în acest proces.</p></div>
+    <div class="card"><h2>4. Confidențialitatea copiilor și ștergerea datelor</h2><p>Nu colectăm cu bună știință date personale ale copiilor. Poți șterge instant tot progresul local din <em>Setări → Resetează progresul</em> sau prin dezinstalarea aplicației.</p></div>
+    <div class="card"><h2>5. Contact</h2><p>Pentru întrebări privind confidențialitatea, ne poți contacta la adresa de e-mail a dezvoltatorului afișată pe pagina MindQuest din Google Play.</p></div>
+  </section>
 
-        <h2>2. Third-Party Services (Google AdMob)</h2>
-        <p>The Application uses <strong>Google AdMob</strong> (Google LLC) to deliver non-intrusive banner ads and optional rewarded ads for hints. Google AdMob may process pseudo-anonymized diagnostic metrics, mobile advertising IDs (GAID), and device technical details in compliance with Google Play Developer Policies.</p>
+  <section id="lang-de" class="lang-section">
+    <div class="card"><h2>1. Überblick & Kein Konto erforderlich</h2><p>MindQuest International (<strong>com.luigy.mindquest</strong>) ist eine Offline-First-App für Allgemeinwissen, Logik und Wortsuche. Wir verlangen keine Registrierung und speichern keine persönlichen Profile. Alle Fortschritte, IQ-Werte und Sprach-/Ländereinstellungen bleiben lokal auf Ihrem Gerät.</p></div>
+    <div class="card"><h2>2. Werbung & DSGVO-Einwilligung (Google AdMob & UMP)</h2><p>Wir nutzen Google AdMob (Menü-Banner, gelegentliche Interstitials zwischen Runden und freiwillige Rewarded Ads) sowie die offizielle Google UMP-Einwilligungsplattform (jederzeit änderbar unter <em>Einstellungen → Datenschutzeinstellungen</em>). Details: <a href="https://policies.google.com/privacy" target="_blank">Google Datenschutzerklärung</a>.</p></div>
+    <div class="card"><h2>3. Datenlöschung & Kontakt</h2><p>Alle Spielstände können jederzeit über <em>Einstellungen → Fortschritt zurücksetzen</em> oder durch Deinstallation gelöscht werden. Kontakt über die Entwickler-E-Mail im Google Play Store.</p></div>
+  </section>
 
-        <h2>3. GDPR Consent &amp; Privacy Controls (Google UMP)</h2>
-        <p>In the European Economic Area (EEA) and the UK, users are presented with a consent form powered by Google's User Messaging Platform (UMP). You can review or adjust your ad consent choices anytime in <strong>Settings &gt; Manage Ad Privacy Consent (GDPR)</strong>.</p>
+  <section id="lang-fr" class="lang-section">
+    <div class="card"><h2>1. Aperçu & Sans compte</h2><p>MindQuest International (<strong>com.luigy.mindquest</strong>) fonctionne hors ligne sans création de compte ni collecte de données personnelles. Votre progression, votre QI MindQuest et vos préférences de langue/pays sont stockés localement sur votre appareil.</p></div>
+    <div class="card"><h2>2. Publicité & Consentement RGPD (Google AdMob & UMP)</h2><p>L'application affiche des annonces Google AdMob (bannières dans les menus, interstitiels entre manches et vidéos récompensées optionnelles) avec gestion du consentement Google UMP (modifiable dans <em>Paramètres → Préférences de confidentialité</em>). Voir la <a href="https://policies.google.com/privacy" target="_blank">Politique de Google</a>.</p></div>
+    <div class="card"><h2>3. Suppression des données & Contact</h2><p>Vous pouvez effacer vos données locales à tout moment via <em>Paramètres → Réinitialiser le progrès</em> ou en désinstallant l'application. Contact via l'adresse e-mail du développeur sur Google Play.</p></div>
+  </section>
 
-        <h2>4. Permissions Used</h2>
-        <ul>
-            <li><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code>: Required solely for Google AdMob and GDPR consent synchronization.</li>
-            <li><code>VIBRATE</code>: Used exclusively for subtle tactile feedback during button interactions (can be disabled in Settings).</li>
-        </ul>
-        <p><strong>MindQuest NEVER requests:</strong> Camera, Microphone, Precise GPS Location, Contacts, Photos, or External Storage permissions.</p>
+  <section id="lang-es" class="lang-section">
+    <div class="card"><h2>1. Resumen y Sin Cuenta</h2><p>MindQuest International (<strong>com.luigy.mindquest</strong>) funciona sin conexión y no requiere registro ni datos personales. Todo tu progreso, puntuación CI y preferencias de idioma/país se guardan localmente en tu dispositivo.</p></div>
+    <div class="card"><h2>2. Publicidad y Consentimiento (Google AdMob y UMP)</h2><p>Mostramos anuncios de Google AdMob (banners en menús, intersticiales entre rondas y anuncios bonificados opcionales) junto con Google UMP para gestionar tu consentimiento en <em>Ajustes → Preferencias de privacidad</em>. Consulta la <a href="https://policies.google.com/privacy" target="_blank">Política de Privacidad de Google</a>.</p></div>
+    <div class="card"><h2>3. Eliminación de datos y Contacto</h2><p>Puedes borrar todos tus datos locales desde <em>Ajustes → Reiniciar progreso</em> o desinstalando la aplicación. Contacto a través del correo del desarrollador en Google Play.</p></div>
+  </section>
 
-        <h2>5. Children's Privacy (COPPA)</h2>
-        <p>MindQuest is a family-safe brain puzzle game. We do not knowingly collect personal identifiable information from children under 13.</p>
+  <section id="lang-it" class="lang-section">
+    <div class="card"><h2>1. Panoramica e Nessun Account</h2><p>MindQuest International (<strong>com.luigy.mindquest</strong>) funziona offline e non richiede registrazione né dati personali. Tutti i progressi, il QI MindQuest e le impostazioni di lingua/paese sono salvati localmente sul dispositivo.</p></div>
+    <div class="card"><h2>2. Pubblicità e Consenso GDPR (Google AdMob e UMP)</h2><p>Utilizziamo Google AdMob (banner nei menu, interstitial tra i round e video con premio opzionali) e Google UMP per gestire il consenso in <em>Impostazioni → Preferenze privacy</em>. Consulta la <a href="https://policies.google.com/privacy" target="_blank">Privacy Policy di Google</a>.</p></div>
+    <div class="card"><h2>3. Cancellazione dati e Contatti</h2><p>Puoi eliminare tutti i dati locali da <em>Impostazioni → Reimposta progresso</em> o disinstallando l'app. Contatta lo sviluppatore tramite l'email su Google Play.</p></div>
+  </section>
 
-        <h2>6. Contact Developer</h2>
-        <p>For inquiries regarding this policy or the application, contact:</p>
-        <p><strong>Luigy (Independent Developer)</strong><br>Email: <a href="mailto:luigy.developer@gmail.com">luigy.developer@gmail.com</a></p>
-    </div>
+  <section id="lang-pt" class="lang-section">
+    <div class="card"><h2>1. Visão Geral e Sem Conta</h2><p>MindQuest International (<strong>com.luigy.mindquest</strong>) funciona offline e não exige registo nem dados pessoais. Todo o progresso, QI MindQuest e preferências de idioma/país são guardados localmente no seu dispositivo.</p></div>
+    <div class="card"><h2>2. Publicidade e Consentimento (Google AdMob e UMP)</h2><p>Exibimos anúncios Google AdMob (banners nos menus, intersticiais entre rodadas e vídeos premiados opcionais) com gestão de consentimento Google UMP em <em>Definições → Preferências de privacidade</em>. Consulte a <a href="https://policies.google.com/privacy" target="_blank">Política de Privacidade do Google</a>.</p></div>
+    <div class="card"><h2>3. Eliminação de dados e Contacto</h2><p>Pode apagar todos os dados locais em <em>Definições → Repor progresso</em> ou desinstalando a aplicação. Contacto através do e-mail do programador no Google Play.</p></div>
+  </section>
 
-    <!-- ROMANIAN VERSION -->
-    <div id="content-ro" class="hidden">
-        <div class="highlight-box">
-            <strong>Rezumat Esențial:</strong> MindQuest funcționează 100% offline pentru joc. Nu colectăm, nu vindem și nu stocăm identitatea ta pe servere externe. Tot progresul rămâne pe telefonul tău. Reclamele sunt gestionate securizat prin Google AdMob cu acord GDPR/UMP.
-        </div>
-
-        <h2>1. Informații Stocate Local</h2>
-        <p>Pentru a asigura salvarea progresului tău, următoarele date sunt stocate <strong>exclusiv pe memoria dispozitivului tău</strong> prin <code>SharedPreferences</code>:</p>
-        <ul>
-            <li>Nivelurile finalizate din cele 4 categorii (Logică, Trivia, Ghicitori, Sortare);</li>
-            <li>Stelele de aur, monedele, punctele XP și indiciile disponibile;</li>
-            <li>Seria zilnică activă, scuturile de serie gratuite și temele deblocate;</li>
-            <li>Preferințele de joc (limba Română/Engleză, efecte sonore, vibrații haptice, text mărit).</li>
-        </ul>
-        <p>Aceste date nu părăsesc telefonul și pot fi șterse oricând din <em>Setări &gt; Reia Jocul de la Zero</em> sau prin dezinstalarea aplicației.</p>
-
-        <h2>2. Servicii Terțe (Google AdMob)</h2>
-        <p>Aplicația integrează <strong>Google AdMob</strong> (Google LLC) pentru afișarea de bannere adaptative și reclame opționale cu recompensă. Google AdMob poate procesa identificatori anonimizați de publicitate (GAID) conform politicilor Google Play.</p>
-
-        <h2>3. Consimțământ GDPR &amp; Confidențialitate (Google UMP)</h2>
-        <p>Conform reglementărilor europene GDPR, utilizatorii își pot gestiona sau modifica oricând opțiunile de consimțământ publicitar direct din meniul <strong>Setări &gt; Gestionează Consimțământul Publicitar (GDPR)</strong>.</p>
-
-        <h2>4. Permisiuni Utilizate</h2>
-        <ul>
-            <li><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code>: Necesare strict pentru funcționarea Google AdMob și a consimțământului GDPR.</li>
-            <li><code>VIBRATE</code>: Folosită exclusiv pentru reacții haptice subtile la apăsarea butoanelor (poate fi dezactivată din Setări).</li>
-        </ul>
-        <p><strong>MindQuest NU solicită:</strong> Acces la cameră, microfon, locație GPS, contacte, fotografii sau stocare externă.</p>
-
-        <h2>5. Confidențialitatea Copiilor (COPPA)</h2>
-        <p>MindQuest este un joc dedicat publicului larg și familiei. Nu colectăm cu bună știință informații personale de la copii sub vârsta de 13 ani.</p>
-
-        <h2>6. Contact Dezvoltator</h2>
-        <p>Pentru orice întrebare privind această politică de confidențialitate:</p>
-        <p><strong>Luigy (Dezvoltator Independent)</strong><br>Email: <a href="mailto:tondeapel23@gmail.com">tondeapel23@gmail.com</a></p>
-    </div>
+  <footer>© 2026 MindQuest International • com.luigy.mindquest</footer>
 </div>
-
 <script>
-    function setLang(lang) {
-        if (lang === 'ro') {
-            document.getElementById('content-en').classList.add('hidden');
-            document.getElementById('content-ro').classList.remove('hidden');
-            document.getElementById('btn-ro').classList.add('active');
-            document.getElementById('btn-en').classList.remove('active');
-            document.getElementById('header-meta').innerText = 'Politică Oficială de Confidențialitate • În vigoare: 14 Noiembrie 2026';
-        } else {
-            document.getElementById('content-ro').classList.add('hidden');
-            document.getElementById('content-en').classList.remove('hidden');
-            document.getElementById('btn-en').classList.add('active');
-            document.getElementById('btn-ro').classList.remove('active');
-            document.getElementById('header-meta').innerText = 'Official Privacy Policy • Effective Date: November 14, 2026';
-        }
-    }
+function showLang(code, btn) {
+  document.querySelectorAll('.lang-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('lang-' + code).classList.add('active');
+  btn.classList.add('active');
+}
 </script>
-
 </body>
 </html>
