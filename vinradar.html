@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VinRadar — Privacy Policy &amp; Official Public Data Sources</title>
+  <style>
+    :root {
+      --bg-dark: #071326;
+      --bg-mid: #0F294A;
+      --accent-blue: #2563EB;
+      --accent-cyan: #38BDF8;
+      --accent-emerald: #10B981;
+      --accent-amber: #F59E0B;
+      --card-bg: rgba(15, 33, 62, 0.88);
+      --card-border: rgba(56, 189, 248, 0.24);
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 15% 10%, #163A70 0%, #09172E 45%, #050D1A 100%);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .hero {
+      background: linear-gradient(135deg, #091B36 0%, #1D4ED8 100%);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 46px 20px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-inner { max-width: 880px; margin: 0 auto; position: relative; z-index: 2; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
+    .pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+    }
+    .pill.green { background: rgba(16, 185, 129, 0.22); border-color: #10B981; color: #A7F3D0; }
+    h1 { margin: 0 0 10px; font-size: 34px; font-weight: 800; letter-spacing: -0.5px; color: #FFFFFF; }
+    .subtitle { margin: 0 auto; max-width: 680px; font-size: 15.5px; color: #CBD5E1; }
+    .meta-bar {
+      margin-top: 18px;
+      font-size: 13.5px;
+      color: #E2E8F0;
+    }
+    .meta-bar a { color: #6EE7B7; font-weight: 700; text-decoration: none; }
+    .meta-bar a:hover { text-decoration: underline; }
+    .wrap { max-width: 920px; margin: -22px auto 48px; padding: 0 18px; position: relative; z-index: 3; }
+    .banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(37, 99, 235, 0.16));
+      border: 1.5px solid rgba(16, 185, 129, 0.55);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      backdrop-filter: blur(12px);
+      font-size: 14.5px;
+      color: #E2E8F0;
+    }
+    .banner strong { color: #6EE7B7; }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(10px);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card p { margin: 0 0 10px; color: #CBD5E1; font-size: 14.8px; }
+    .sources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .source-item {
+      display: block;
+      text-decoration: none;
+      background: rgba(7, 19, 38, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 12px;
+      padding: 14px 16px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .source-item:hover { transform: translateY(-2px); border-color: var(--accent-emerald); }
+    .source-region {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #34D399;
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+    }
+    .source-name { display: block; color: #FFFFFF; font-weight: 700; font-size: 14.5px; margin-bottom: 3px; }
+    .source-url { display: block; color: #60A5FA; font-size: 12px; word-break: break-all; }
+    .perm-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip-ok { background: rgba(16, 185, 129, 0.18); border: 1px solid #10B981; color: #A7F3D0; padding: 5px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; }
+    .chip-no { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(248, 113, 113, 0.45); color: #FCA5A5; padding: 5px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; }
+    a.inline { color: #60A5FA; font-weight: 600; text-decoration: none; }
+    a.inline:hover { text-decoration: underline; }
+    .footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .cta-mail {
+      display: inline-block;
+      margin-top: 10px;
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #FFFFFF;
+      font-weight: 800;
+      padding: 10px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="pill-row">
+        <span class="pill">VinRadar</span>
+        <span class="pill">com.vinradar.app</span>
+        <span class="pill green">GDPR / UMP Compliant</span>
+        <span class="pill">Google Play 2026+ Ready</span>
+      </div>
+      <h1>Privacy Policy &amp; Official Public Data Sources</h1>
+      <p class="subtitle">Transparent data handling, on-device camera OCR, and direct links to every public open-data vehicle registry used by VinRadar across Europe, North America, and Global markets.</p>
+      <div class="meta-bar">
+        Effective Date: <strong>December 2026</strong> &nbsp;&bull;&nbsp; Developer Contact: <a href="mailto:tondeapel23@gmail.com">tondeapel23@gmail.com</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="banner">
+      <strong>Government &amp; Manufacturer Non-Affiliation Disclaimer:</strong> VinRadar is an independent automotive inspection and VIN decoding utility. VinRadar is <strong>NOT affiliated with, endorsed by, or representing</strong> any government authority, national motor vehicle registry, or automotive manufacturer.
+    </div>
+
+    <section class="card">
+      <h2>1. Official Public Data Sources (Direct Links)</h2>
+      <p>VinRadar queries publicly available open-data APIs and provides direct links to official national motor portals across Europe, North America, and Global markets:</p>
+      <div class="sources-grid">
+        <a class="source-item" href="https://vpic.nhtsa.dot.gov/" target="_blank" rel="noopener">
+          <span class="source-region">United States • Public API</span>
+          <span class="source-name">NHTSA vPIC Specifications</span>
+          <span class="source-url">https://vpic.nhtsa.dot.gov/</span>
+        </a>
+        <a class="source-item" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener">
+          <span class="source-region">United States • Public API</span>
+          <span class="source-name">NHTSA Recalls, Complaints &amp; NCAP</span>
+          <span class="source-url">https://www.nhtsa.gov/recalls</span>
+        </a>
+        <a class="source-item" href="https://data.economie.gouv.fr/explore/dataset/rappelconso-v2-gtin-espaces/" target="_blank" rel="noopener">
+          <span class="source-region">Europe (France) • Licence Ouverte 2.0</span>
+          <span class="source-name">France RappelConso Auto Recalls</span>
+          <span class="source-url">https://data.economie.gouv.fr/</span>
+        </a>
+        <a class="source-item" href="https://opendata.rdw.nl/" target="_blank" rel="noopener">
+          <span class="source-region">Europe (Netherlands) • CC0 Open Data</span>
+          <span class="source-name">Netherlands RDW Vehicle &amp; Recall Data</span>
+          <span class="source-url">https://opendata.rdw.nl/</span>
+        </a>
+        <a class="source-item" href="https://data.tc.gc.ca/" target="_blank" rel="noopener">
+          <span class="source-region">North America (Canada) • Open Data</span>
+          <span class="source-name">Transport Canada VRDB Recalls</span>
+          <span class="source-url">https://data.tc.gc.ca/</span>
+        </a>
+        <a class="source-item" href="https://ec.europa.eu/safety-gate-alerts/screen/search" target="_blank" rel="noopener">
+          <span class="source-region">European Union • Official Portal</span>
+          <span class="source-name">EU Safety Gate (RAPEX Alerts)</span>
+          <span class="source-url">https://ec.europa.eu/safety-gate-alerts/</span>
+        </a>
+        <a class="source-item" href="https://www.check-mot.service.gov.uk/" target="_blank" rel="noopener">
+          <span class="source-region">United Kingdom • Official Portal</span>
+          <span class="source-name">GOV.UK MOT Mileage &amp; History</span>
+          <span class="source-url">https://www.check-mot.service.gov.uk/</span>
+        </a>
+        <a class="source-item" href="https://historiapojazdu.gov.pl/" target="_blank" rel="noopener">
+          <span class="source-region">Europe (Poland) • Official Portal</span>
+          <span class="source-name">Historia Pojazdu (GOV.PL)</span>
+          <span class="source-url">https://historiapojazdu.gov.pl/</span>
+        </a>
+        <a class="source-item" href="https://www.kontrolatachometru.cz/" target="_blank" rel="noopener">
+          <span class="source-region">Europe (Czech Republic) • Official Portal</span>
+          <span class="source-name">Kontrola Tachometru (MD ČR)</span>
+          <span class="source-url">https://www.kontrolatachometru.cz/</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. On-Device Camera OCR (Zero Image Upload)</h2>
+      <p>VinRadar requests optional <code>CAMERA</code> access solely to scan 17-character ISO 3779 VIN codes from windshields, door jambs, or registration cards using Google ML Kit on-device text recognition. Camera frames are processed <strong>100% locally on your device</strong> and are never recorded, stored, or uploaded to any server.</p>
+    </section>
+
+    <section class="card">
+      <h2>3. AI Car Buyer Assistant Privacy</h2>
+      <p>When you voluntarily request an AI Buyer Brief, VinRadar sends only generic, non-identifying vehicle attributes (make, model, approximate year, public recall count, and optional declared mileage) to our Cloudflare Edge AI endpoint. <strong>Your full 17-character VIN is never sent to the AI model.</strong></p>
+    </section>
+
+    <section class="card">
+      <h2>4. Local Storage &amp; Minimal Permissions</h2>
+      <p>Your saved Garage vehicles, 28-point inspection checklists, odometer timeline readings, and language settings are stored locally on your device. You may delete any saved record or clear app data at any time.</p>
+      <div class="perm-chips">
+        <span class="chip-ok">✓ INTERNET</span>
+        <span class="chip-ok">✓ ACCESS_NETWORK_STATE</span>
+        <span class="chip-ok">✓ CAMERA (Optional OCR)</span>
+        <span class="chip-no">✕ No Location</span>
+        <span class="chip-no">✕ No Bluetooth</span>
+        <span class="chip-no">✕ No Contacts</span>
+        <span class="chip-no">✕ No Microphone</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>5. Advertising &amp; GDPR / UMP Consent</h2>
+      <p>VinRadar displays ads via Google AdMob (banner, natural-break interstitial, and strictly voluntary rewarded ads) and respects EEA/UK/Switzerland privacy choices via the Google User Messaging Platform (UMP). Google's data practices are governed by the <a class="inline" href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
+    </section>
+
+    <section class="card">
+      <h2>6. Children's Privacy &amp; Contact</h2>
+      <p>VinRadar is an automotive utility designed for adult vehicle buyers and owners (16+) and does not knowingly collect personal information from children. For any support, privacy, or data-deletion inquiry, contact us directly:</p>
+      <a class="cta-mail" href="mailto:tondeapel23@gmail.com">✉ Contact Developer: tondeapel23@gmail.com</a>
+    </section>
+
+    <footer class="footer">
+      &copy; 2026 VinRadar &nbsp;&bull;&nbsp; Independent Automotive VIN &amp; Public Recall Inspector &nbsp;&bull;&nbsp; tondeapel23@gmail.com
+    </footer>
+  </main>
+</body>
+</html>
