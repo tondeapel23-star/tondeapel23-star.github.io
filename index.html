@@ -1,199 +1,672 @@
-
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Politica de confidențialitate – Fitness</title>
-<style>
-body {
-font-family: Arial, sans-serif;
-line-height: 1.7;
-color: #263238;
-background: #f4f6f8;
-margin: 0;
-padding: 20px;
-}
-main {
-max-width: 850px;
-margin: 30px auto;
-background: white;
-padding: 30px;
-border-radius: 12px;
-}
-h1 { color: #173b35; }
-h2 { color: #176b58; margin-top: 30px; }
-a { color: #087e69; overflow-wrap: anywhere; }
-.date { color: #667085; font-size: 13px; }
-footer {
-margin-top: 30px;
-padding-top: 15px;
-border-top: 1px solid #ddd;
-font-size: 13px;
-}
-@media(max-width:600px) {
-main { padding: 18px; margin: 5px auto; }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Independent Android Developer · Cluj-Napoca | Celeste Studio</title>
+  <meta name="description" content="Independent Android App & Game Developer based in Cluj-Napoca, Romania. Building modern AI-powered creative apps, productivity tools, and mobile experiences for Google Play." />
+  <style>
+    :root {
+      --bg-dark: #090E1F;
+      --bg-card: rgba(255, 255, 255, 0.05);
+      --border-soft: rgba(255, 255, 255, 0.12);
+      --text-main: #F8FAFC;
+      --text-muted: #B6C2D9;
+      --gold: #F0C46B;
+      --violet: #9B6BFF;
+      --cyan: #38D9F5;
+      --emerald: #34D399;
+      --rose: #FB7185;
+      --amber: #F59E0B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 12% 8%, rgba(155, 107, 255, 0.24), transparent 36%),
+                  radial-gradient(circle at 88% 15%, rgba(56, 217, 245, 0.20), transparent 34%),
+                  radial-gradient(circle at 50% 85%, rgba(240, 196, 107, 0.16), transparent 42%),
+                  var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(9, 14, 31, 0.78);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+    }
+    .brand-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--violet), var(--cyan));
+      display: grid;
+      place-items: center;
+      color: #090E1F;
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow: 0 0 20px rgba(240, 196, 107, 0.35);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--gold), #D99B38);
+      color: #090E1F;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 74px 0 56px;
+      text-align: center;
+    }
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(56, 217, 245, 0.16), rgba(155, 107, 255, 0.18));
+      border: 1px solid rgba(56, 217, 245, 0.4);
+      color: #DDF7FF;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, var(--gold), var(--rose), var(--violet), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 30px;
+      color: var(--text-muted);
+      font-size: 1.08rem;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #E69A32);
+      color: #090E1F;
+      box-shadow: 0 10px 28px rgba(240, 196, 107, 0.32);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text-main);
+    }
+
+    /* Stats Strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin: 22px 0 64px;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 22px 18px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 1.9rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .c-gold { color: var(--gold); }
+    .c-cyan { color: var(--cyan); }
+    .c-emerald { color: var(--emerald); }
+    .c-rose { color: var(--rose); }
+    .c-violet { color: var(--violet); }
+    .stat-label { font-size: 0.86rem; color: var(--text-muted); font-weight: 600; }
+
+    /* Section Headings */
+    section { padding: 36px 0 54px; }
+    .section-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .section-sub {
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 30px;
+    }
+
+    /* About Grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.03));
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 28px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(240, 196, 107, 0.45);
+      transform: translateY(-3px);
+    }
+    .icon-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+    }
+    .bg-gold { background: rgba(240, 196, 107, 0.18); border: 1px solid rgba(240, 196, 107, 0.4); }
+    .bg-violet { background: rgba(155, 107, 255, 0.18); border: 1px solid rgba(155, 107, 255, 0.4); }
+    .bg-emerald { background: rgba(52, 211, 153, 0.18); border: 1px solid rgba(52, 211, 153, 0.4); }
+    .bg-cyan { background: rgba(56, 217, 245, 0.18); border: 1px solid rgba(56, 217, 245, 0.4); }
+    .bg-rose { background: rgba(251, 113, 133, 0.18); border: 1px solid rgba(251, 113, 133, 0.4); }
+    .bg-amber { background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(245, 158, 11, 0.45); }
+
+    .glass-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+    .glass-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* Apps Portfolio Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 22px;
+    }
+    .app-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      padding: 28px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .app-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .app-card.featured {
+      border-color: rgba(240, 196, 107, 0.55);
+      background: linear-gradient(145deg, rgba(240, 196, 107, 0.14), rgba(155, 107, 255, 0.12), rgba(9, 14, 31, 0.85));
+    }
+    .app-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .app-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .tag-gold { background: rgba(240, 196, 107, 0.2); color: var(--gold); border: 1px solid rgba(240, 196, 107, 0.45); }
+    .tag-cyan { background: rgba(56, 217, 245, 0.18); color: var(--cyan); border: 1px solid rgba(56, 217, 245, 0.45); }
+    .tag-emerald { background: rgba(52, 211, 153, 0.18); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.45); }
+    .tag-rose { background: rgba(251, 113, 133, 0.18); color: var(--rose); border: 1px solid rgba(251, 113, 133, 0.45); }
+    .tag-violet { background: rgba(155, 107, 255, 0.2); color: #C9AEFF; border: 1px solid rgba(155, 107, 255, 0.45); }
+    .tag-amber { background: rgba(245, 158, 11, 0.2); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.45); }
+
+    .app-card h3 { font-size: 1.32rem; font-weight: 800; }
+    .app-card p { color: var(--text-muted); font-size: 0.94rem; }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #E2E8F0;
+    }
+
+    /* Tech Stack Pills */
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .skill-pill {
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Contact Banner */
+    .contact-box {
+      border-radius: 28px;
+      padding: 40px 28px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(155, 107, 255, 0.22), rgba(56, 217, 245, 0.16), rgba(240, 196, 107, 0.18));
+      border: 1px solid rgba(240, 196, 107, 0.4);
+    }
+    .contact-box h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 12px; }
+    .contact-box p { color: #DCE6F7; max-width: 600px; margin: 0 auto 24px; }
+    .contact-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: #090E1F;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    footer {
+      margin-top: 56px;
+      border-top: 1px solid var(--border-soft);
+      padding: 28px 22px 44px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .footer-links a { color: var(--gold); font-weight: 600; }
+
+    [data-lang="ro"] { display: none; }
+    body.lang-ro [data-lang="en"] { display: none; }
+    body.lang-ro [data-lang="ro"] { display: revert; }
+  </style>
 </head>
 <body>
-<main>
 
-<h1>Politica de confidențialitate</h1>
-<p><strong>Aplicația Fitness</strong></p>
-<p class="date">Ultima actualizare: 12 noiembrie 2026</p>
+  <nav>
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-dot">C</div>
+        <span>Celeste Studio · Cluj-Napoca</span>
+      </div>
+      <div class="nav-links">
+        <a href="#about"><span data-lang="en">About Me</span><span data-lang="ro">Despre Mine</span></a>
+        <a href="#apps"><span data-lang="en">My Apps</span><span data-lang="ro">Aplicații</span></a>
+        <a href="#tech"><span data-lang="en">Tech Stack</span><span data-lang="ro">Tehnologii</span></a>
+        <a href="#contact"><span data-lang="en">Contact</span><span data-lang="ro">Contact</span></a>
+        <div class="lang-toggle" aria-label="Language switcher">
+          <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" id="btn-ro" onclick="setLang('ro')">RO</button>
+        </div>
+      </div>
+    </div>
+  </nav>
 
-<p>
-Această politică explică modul în care aplicația Fitness gestionează informațiile utilizatorilor și protejează confidențialitatea acestora.
-</p>
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="location-pill">
+        <span>📍</span>
+        <span data-lang="en">Based in Cluj-Napoca, Romania · Independent Android Studio</span>
+        <span data-lang="ro">Din Cluj-Napoca, România · Dezvoltator Independent Android</span>
+      </div>
 
-<h2>1. Informații despre dezvoltator</h2>
-<p>
-Dezvoltator: Lojigan Ciprian<br>
-Aplicație: Fitness<br>
-E-mail pentru confidențialitate:
-<a href="mailto:tondeapel23@gmail.com">tondeapel23@gmail.com</a>
-</p>
+      <h1>
+        <span data-lang="en">Crafting Modern <span class="gradient-text">Android Apps, AI Tools &amp; Games</span></span>
+        <span data-lang="ro">Creez <span class="gradient-text">Aplicații Android, Unelte AI &amp; Jocuri</span> Moderne</span>
+      </h1>
 
-<h2>2. Conturi și stocarea datelor</h2>
-<p>
-Aplicația nu solicită crearea unui cont și nu utilizează Firebase sau o bază de date proprie în cloud.
-</p>
-<p>
-Informațiile introduse de utilizator pentru funcțiile de fitness și nutriție, precum greutatea, înălțimea, vârsta, măsurătorile corporale, obiectivele personale, aportul caloric și informațiile alimentare, sunt stocate local pe dispozitiv, conform funcționalităților aplicației.
-</p>
-<p>
-Aceste informații sunt utilizate pentru calcularea indicilor corporali, estimarea necesarului caloric, calcularea deficitului caloric și afișarea informațiilor personalizate.
-</p>
+      <p data-lang="en">
+        Hi! I am an independent mobile software developer living in Cluj-Napoca — the tech heart of Transylvania. I design and engineer fast, privacy-first, visually refined Android applications powered by Kotlin, Jetpack Compose, and modern AI for users around the world.
+      </p>
+      <p data-lang="ro">
+        Salut! Sunt dezvoltator independent de aplicații mobile din Cluj-Napoca — inima tehnologică a Transilvaniei. Proiectez și dezvolt aplicații Android rapide, elegante și sigure, construite cu Kotlin, Jetpack Compose și Inteligență Artificială, folosite de utilizatori din întreaga lume.
+      </p>
 
-<h2>3. Date privind sănătatea și activitatea fizică</h2>
-<p>
-În funcție de funcțiile disponibile și permisiunile acordate, aplicația poate utiliza informații privind activitatea fizică și indicatorii corporali.
-</p>
-<ul>
-<li>Greutate și înălțime;</li>
-<li>Vârstă și măsurători corporale;</li>
-<li>Pași și distanță parcursă;</li>
-<li>Calorii consumate sau arse;</li>
-<li>Activitate fizică;</li>
-<li>Alte informații furnizate voluntar de utilizator.</li>
-</ul>
-<p>
-Dacă aplicația utilizează Health Connect sau alte servicii Android, datele sunt accesate numai în condițiile permisiunilor acordate și pentru furnizarea funcțiilor solicitate.
-</p>
-<p>
-Dezvoltatorul nu transmite în mod intenționat datele de sănătate către Google AdMob în scop publicitar.
-</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#apps">
+          <span data-lang="en">Explore Featured Apps →</span>
+          <span data-lang="ro">Vezi Aplicațiile Mele →</span>
+        </a>
+        <a class="btn btn-secondary" href="#contact">
+          <span data-lang="en">Get in Touch</span>
+          <span data-lang="ro">Contactează-mă</span>
+        </a>
+      </div>
+    </section>
 
-<h2>4. Publicitate – Google AdMob</h2>
-<p>
-Aplicația utilizează Google AdMob pentru afișarea reclamelor.
-</p>
-<p>
-În funcție de configurația serviciului, Google poate colecta și prelucra automat anumite informații, inclusiv:
-</p>
-<ul>
-<li>Adresa IP și informații aproximative despre locație;</li>
-<li>Identificatori publicitari ai dispozitivului, dacă sunt disponibili și permisiunile permit utilizarea lor;</li>
-<li>Identificatori ai aplicației sau dispozitivului;</li>
-<li>Interacțiuni cu reclamele, precum afișări și atingeri;</li>
-<li>Informații tehnice și de diagnosticare;</li>
-<li>Informații necesare prevenirii fraudei.</li>
-</ul>
-<p>
-Aceste informații pot fi utilizate pentru furnizarea reclamelor, măsurarea performanței publicitare, analiză și prevenirea activităților frauduloase.
-</p>
-<p>
-În funcție de regiune și de opțiunile de consimțământ, reclamele pot fi personalizate sau nepersonalizate.
-</p>
-<p>
-Google gestionează aceste informații conform propriilor politici:
-</p>
-<ul>
-<li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Politica de confidențialitate Google</a></li>
-<li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Tehnologiile publicitare Google</a></li>
-<li><a href="https://support.google.com/admob/" target="_blank" rel="noopener">Centrul de ajutor Google AdMob</a></li>
-</ul>
+    <!-- STATS -->
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-num c-gold">32+</div>
+        <div class="stat-label"><span data-lang="en">Supported Languages</span><span data-lang="ro">Limbi Suportate</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num c-cyan">API 36</div>
+        <div class="stat-label"><span data-lang="en">Android 2026/2027 Ready</span><span data-lang="ro">Pregătit Google Play 2027</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num c-emerald">100%</div>
+        <div class="stat-label"><span data-lang="en">Privacy-First &amp; GDPR</span><span data-lang="ro">Confidențialitate &amp; GDPR</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num c-rose">120fps</div>
+        <div class="stat-label"><span data-lang="en">Lightweight Performance</span><span data-lang="ro">Performanță Ultra-Rapidă</span></div>
+      </div>
+    </div>
 
-<h2>5. Partajarea informațiilor cu terțe părți</h2>
-<p>
-Dezvoltatorul nu vinde și nu închiriază informațiile personale introduse de utilizatori în aplicație.
-</p>
-<p>
-Aplicația utilizează Google AdMob, iar informațiile tehnice și publicitare necesare funcționării acestui serviciu pot fi colectate și transmise către Google și partenerii săi, conform configurației serviciului și politicilor aplicabile.
-</p>
-<p>
-Dezvoltatorul nu partajează în mod intenționat datele de sănătate stocate local cu agenții de publicitate.
-</p>
+    <!-- ABOUT ME -->
+    <section id="about">
+      <div class="section-eyebrow"><span data-lang="en">ABOUT ME</span><span data-lang="ro">DESPRE MINE</span></div>
+      <h2 class="section-title">
+        <span data-lang="en">What I Do &amp; How I Build Software</span>
+        <span data-lang="ro">Cu Ce Mă Ocup &amp; Cum Construiesc Aplicații</span>
+      </h2>
+      <p class="section-sub">
+        <span data-lang="en">Every product I publish combines clean engineering, eye-catching visual polish, and practical features that save people real time.</span>
+        <span data-lang="ro">Fiecare produs pe care îl lansez combină cod curat, design vizual spectaculos și funcții practice care chiar îi ajută pe oameni zi de zi.</span>
+      </p>
 
-<h2>6. Securitatea informațiilor</h2>
-<p>
-Depunem eforturi rezonabile pentru protejarea informațiilor utilizatorilor. Datele de fitness sunt păstrate local pe dispozitiv, conform funcționării aplicației. Datele prelucrate prin serviciile publicitare sunt gestionate și protejate de furnizorii respectivi.
-</p>
+      <div class="about-grid">
+        <div class="glass-card">
+          <div class="icon-badge bg-gold">🎨</div>
+          <h3><span data-lang="en">Creative &amp; AI Mobile Apps</span><span data-lang="ro">Aplicații Creative &amp; AI</span></h3>
+          <p data-lang="en">I build intuitive design studios with AI-assisted generation, 300 DPI print engines, vector/PDF export, and luxury user interfaces that anyone can master in seconds.</p>
+          <p data-lang="ro">Construiesc studiouri creative cu generare AI, randare la 300 DPI pentru tipar, export PDF/PNG profesional și interfețe intuitive ușor de folosit de oricine.</p>
+        </div>
 
-<h2>7. Păstrarea și ștergerea datelor</h2>
-<p>
-Informațiile de fitness stocate local rămân pe dispozitiv atât timp cât aplicația și datele sale sunt păstrate de utilizator.
-</p>
-<p>
-Utilizatorul poate șterge datele prin funcțiile disponibile în aplicație, dacă există, sau prin ștergerea datelor aplicației din setările Android ori prin dezinstalarea acesteia.
-</p>
-<p>
-Datele prelucrate de Google AdMob sunt gestionate de Google conform propriilor politici și perioade de păstrare.
-</p>
+        <div class="glass-card">
+          <div class="icon-badge bg-cyan">⚡</div>
+          <h3><span data-lang="en">Performance &amp; Reliability</span><span data-lang="ro">Viteză &amp; Stabilitate Maximă</span></h3>
+          <p data-lang="en">All apps are engineered natively in Kotlin &amp; Jetpack Compose, tested on real Samsung and Android devices, optimized with R8 shrinking, and aligned for 16 KB page sizes.</p>
+          <p data-lang="ro">Dezvolt nativ în Kotlin &amp; Jetpack Compose, testez fiecare versiune pe telefoane reale, optimizez dimensiunea cu R8 și respect toate standardele Google Play 2026/2027.</p>
+        </div>
 
-<h2>8. Drepturile utilizatorilor</h2>
-<p>
-În conformitate cu legislația aplicabilă, inclusiv GDPR, utilizatorii pot avea următoarele drepturi:
-</p>
-<ul>
-<li>Dreptul de acces la date;</li>
-<li>Dreptul la rectificare;</li>
-<li>Dreptul la ștergere;</li>
-<li>Dreptul la restricționarea prelucrării;</li>
-<li>Dreptul de opoziție;</li>
-<li>Dreptul la portabilitatea datelor, atunci când este aplicabil;</li>
-<li>Dreptul de a retrage consimțământul, atunci când prelucrarea se bazează pe acesta;</li>
-<li>Dreptul de a depune o plângere la autoritatea competentă.</li>
-</ul>
-<p>
-Pentru exercitarea drepturilor sau pentru întrebări privind confidențialitatea, ne puteți contacta la:
-</p>
-<p>
-<strong><a href="mailto:tondeapel23@gmail.com">tondeapel23@gmail.com</a></strong>
-</p>
-<p>
-Autoritatea națională competentă în România este ANSPDCP:
-<a href="https://www.dataprotection.ro/" target="_blank" rel="noopener">www.dataprotection.ro</a>
-</p>
+        <div class="glass-card">
+          <div class="icon-badge bg-emerald">🛡️</div>
+          <h3><span data-lang="en">User Privacy &amp; Global Reach</span><span data-lang="ro">Confidențialitate &amp; Lansare Globală</span></h3>
+          <p data-lang="en">Zero unnecessary accounts, on-device photo privacy, full GDPR/UMP consent transparency, and native localization across up to 32 international languages.</p>
+          <p data-lang="ro">Fără conturi obligatorii, pozele rămân strict pe telefonul utilizatorului, transparență totală GDPR/UMP și traducere nativă în până la 32 de limbi internaționale.</p>
+        </div>
+      </div>
+    </section>
 
-<h2>9. Confidențialitatea copiilor</h2>
-<p>
-Aplicația nu este concepută special pentru colectarea intenționată a datelor personale ale copiilor. Serviciile publicitare utilizate sunt supuse regulilor Google privind protecția minorilor și publicitatea. Configurația reclamelor trebuie să respecte publicul țintă declarat în Google Play.
-</p>
+    <!-- APPS PORTFOLIO -->
+    <section id="apps">
+      <div class="section-eyebrow"><span data-lang="en">PORTFOLIO</span><span data-lang="ro">PORTOFOLIU APLICAȚII</span></div>
+      <h2 class="section-title">
+        <span data-lang="en">Featured Android Applications</span>
+        <span data-lang="ro">Aplicații Android Dezvoltate</span>
+      </h2>
+      <p class="section-sub">
+        <span data-lang="en">A curated selection of flagship apps, creative utilities, and interactive experiences built in Cluj-Napoca.</span>
+        <span data-lang="ro">O selecție dintre aplicațiile mele principale, unelte creative și experiențe interactive create în Cluj-Napoca.</span>
+      </p>
 
-<h2>10. Servicii externe</h2>
-<p>
-Aplicația poate utiliza servicii externe, precum Google AdMob, care funcționează conform propriilor condiții și politici de confidențialitate.
-</p>
+      <div class="apps-grid">
+        <!-- App 1: Flagship -->
+        <article class="app-card featured">
+          <div class="app-top">
+            <div class="icon-badge bg-gold" style="margin:0;">👑</div>
+            <span class="app-tag tag-gold">FLAGSHIP · AI STUDIO</span>
+          </div>
+          <h3>Celeste: AI Invitation Studio</h3>
+          <p data-lang="en">Luxury AI-powered invitation &amp; card maker featuring 784+ templates (224 exclusive 3D PRO designs across 16 categories), Multi-QR codes (Google Maps GPS, WhatsApp RSVP, Calendar), Batch 1–300 &amp; Table Cards, 3D Envelope Preview, and 300 DPI PDF/PNG printing in 32 languages.</p>
+          <p data-lang="ro">Studio de lux cu AI pentru invitații și felicitări: 784+ șabloane (224 modele 3D PRO unice în 16 categorii), coduri Multi-QR (Google Maps GPS, WhatsApp, Calendar), multiplicare 1–300 și numere de masă, previzualizare plic 3D și export PDF/PNG la 300 DPI în 32 de limbi.</p>
+          <div class="chip-row">
+            <span class="chip">AI Designer</span>
+            <span class="chip">784 Templates</span>
+            <span class="chip">Multi-QR</span>
+            <span class="chip">300 DPI PDF</span>
+          </div>
+        </article>
 
-<h2>11. Modificarea politicii</h2>
-<p>
-Această politică poate fi actualizată atunci când apar modificări ale funcționalităților aplicației, serviciilor utilizate sau cerințelor legale. Versiunea actualizată va fi publicată la această adresă.
-</p>
+        <!-- App 2: Audio / Ringtones & Sound Studio -->
+        <article class="app-card">
+          <div class="app-top">
+            <div class="icon-badge bg-violet" style="margin:0;">🎵</div>
+            <span class="app-tag tag-violet">AUDIO &amp; PERSONALIZATION</span>
+          </div>
+          <h3>Audio &amp; Ringtone Personalization Apps</h3>
+          <p data-lang="en">Clean, instant-loading sound, melody, and notification customization apps crafted for Android phones — featuring crystal-clear audio playback, lightweight offline libraries, and one-tap setup.</p>
+          <p data-lang="ro">Aplicații rapide pentru personalizarea tonurilor de apel și notificărilor pe Android — cu redare audio cristalină, colecții optimizate și setare dintr-o singură atingere.</p>
+          <div class="chip-row">
+            <span class="chip">HD Audio</span>
+            <span class="chip">1-Tap Setup</span>
+            <span class="chip">Fast UI</span>
+          </div>
+        </article>
 
-<h2>12. Contact pentru confidențialitate</h2>
-<p>
-Pentru orice întrebări, solicitări sau nelămuriri privind această politică, prelucrarea datelor personale sau protecția confidențialității, ne puteți contacta direct:
-</p>
-<p>
-<strong>E-mail: <a href="mailto:tondeapel23@gmail.com">tondeapel23@gmail.com</a></strong>
-</p>
+        <!-- App 3: Smart Utilities & Productivity -->
+        <article class="app-card">
+          <div class="app-top">
+            <div class="icon-badge bg-cyan" style="margin:0;">📱</div>
+            <span class="app-tag tag-cyan">UTILITIES &amp; PRODUCTIVITY</span>
+          </div>
+          <h3>Smart QR, PDF &amp; Print Utilities</h3>
+          <p data-lang="en">Practical everyday tools for generating scannable QR codes, batch-formatting A5/A4 printable documents with crop marks, and organizing guest or event checklists right from your phone.</p>
+          <p data-lang="ro">Unelte practice de zi cu zi pentru generarea de coduri QR scanabile, pregătirea documentelor A5/A4 cu semne de tăiere pentru tipografie și organizarea listelor de evenimente direct de pe telefon.</p>
+          <div class="chip-row">
+            <span class="chip">ZXing QR</span>
+            <span class="chip">Wi-Fi Print</span>
+            <span class="chip">Offline Ready</span>
+          </div>
+        </article>
 
-<footer>
-© 2026 – Aplicația Fitness. Toate drepturile rezervate.
-</footer>
+        <!-- App 4: Casual & Puzzle Mobile Games -->
+        <article class="app-card">
+          <div class="app-top">
+            <div class="icon-badge bg-rose" style="margin:0;">🎮</div>
+            <span class="app-tag tag-rose">MOBILE GAMES</span>
+          </div>
+          <h3>Casual &amp; Brain-Training Android Games</h3>
+          <p data-lang="en">Smooth, high-contrast casual and puzzle games built with custom Canvas rendering, synthesized off-thread sound effects, adaptive dark themes, and zero-lag controls across phones and tablets.</p>
+          <p data-lang="ro">Jocuri casual și de logică fluide, construite cu grafică custom de înaltă claritate, efecte sonore sintetizate fără lag, teme moderne și suport complet pentru telefon și tabletă.</p>
+          <div class="chip-row">
+            <span class="chip">60/120fps</span>
+            <span class="chip">Phone &amp; Tablet</span>
+            <span class="chip">Multilingual</span>
+          </div>
+        </article>
 
-</main>
+        <!-- App 5: Photo, Collages & Visual Studios -->
+        <article class="app-card">
+          <div class="app-top">
+            <div class="icon-badge bg-emerald" style="margin:0;">🖼️</div>
+            <span class="app-tag tag-emerald">PHOTO &amp; GRAPHIC DESIGN</span>
+          </div>
+          <h3>Photo Collage, Frames &amp; Filter Studios</h3>
+          <p data-lang="en">Modern mobile visual editors for creating photo collages, custom shapes &amp; masks, artistic color filters, and high-resolution social graphics — all processed 100% privately on-device.</p>
+          <p data-lang="ro">Editoare vizuale moderne pentru colaje foto, măști creative, rame elegante, filtre artistice și grafică de înaltă rezoluție pentru rețele sociale — procesate 100% privat pe telefon.</p>
+          <div class="chip-row">
+            <span class="chip">Photo Masks</span>
+            <span class="chip">HD Export</span>
+            <span class="chip">On-Device</span>
+          </div>
+        </article>
+
+        <!-- App 6: Lifestyle, Event Planners & Daily Organizers -->
+        <article class="app-card">
+          <div class="app-top">
+            <div class="icon-badge bg-amber" style="margin:0;">📅</div>
+            <span class="app-tag tag-amber">LIFESTYLE &amp; PLANNING</span>
+          </div>
+          <h3>Event Planners, Countdowns &amp; Organizers</h3>
+          <p data-lang="en">Thoughtfully crafted lifestyle companions for tracking special milestones, wedding &amp; party guest lists, smart reminders, and everyday goals with clean Material 3 design.</p>
+          <p data-lang="ro">Aplicații moderne de lifestyle pentru planificarea evenimentelor importante, liste de invitați, numărători inverse, mementouri inteligente și organizare zilnică în stil Material 3.</p>
+          <div class="chip-row">
+            <span class="chip">Material 3</span>
+            <span class="chip">Smart Lists</span>
+            <span class="chip">Dark &amp; Light</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TECH STACK -->
+    <section id="tech">
+      <div class="section-eyebrow"><span data-lang="en">TECHNOLOGY</span><span data-lang="ro">TEHNOLOGII FOLOSITE</span></div>
+      <h2 class="section-title">
+        <span data-lang="en">Modern Stack &amp; Engineering Standards</span>
+        <span data-lang="ro">Tehnologii Moderne &amp; Standarde de Calitate</span>
+      </h2>
+      <div class="skills-wrap">
+        <span class="skill-pill">🟣 Kotlin 2.2</span>
+        <span class="skill-pill">🎨 Jetpack Compose &amp; Material 3</span>
+        <span class="skill-pill">🤖 AI &amp; Cloudflare Workers</span>
+        <span class="skill-pill">📄 Android Canvas &amp; PDF 300 DPI</span>
+        <span class="skill-pill">🔍 ZXing QR Engine</span>
+        <span class="skill-pill">🗄️ SQLite &amp; Jetpack DataStore</span>
+        <span class="skill-pill">🛡️ Google Play API 36 · 16 KB Aligned</span>
+        <span class="skill-pill">🌍 32-Language Localization &amp; RTL</span>
+        <span class="skill-pill">✅ Automated Unit &amp; On-Device E2E Tests</span>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="contact-box">
+        <h2>
+          <span data-lang="en">Let's Connect or Collaborate</span>
+          <span data-lang="ro">Hai să Discutăm sau să Colaborăm</span>
+        </h2>
+        <p data-lang="en">Have feedback about one of my apps, a feature idea, or a collaboration proposal? Write to me directly — I reply personally from Cluj-Napoca.</p>
+        <p data-lang="ro">Ai feedback despre aplicațiile mele, o idee de funcție nouă sau o propunere de colaborare? Scrie-mi direct pe email — răspund personal din Cluj-Napoca.</p>
+        <a class="contact-email" href="mailto:tondeapel23@gmail.com">
+          <span>✉️</span>
+          <span>tondeapel23@gmail.com</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="privacy-policy.html"><span data-lang="en">Privacy Policy</span><span data-lang="ro">Politică de Confidențialitate</span></a>
+      <a href="mailto:tondeapel23@gmail.com">tondeapel23@gmail.com</a>
+    </div>
+    <p>&copy; 2026–2027 Celeste Studio · Cluj-Napoca, Romania · Built with passion for Android</p>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('lang-ro', lang === 'ro');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-ro').classList.toggle('active', lang === 'ro');
+    }
+  </script>
 </body>
 </html>
