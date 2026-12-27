@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — ToolForge: Smart Level &amp; Meter</title>
+  <style>
+    :root {
+      --bg: #0B0D12;
+      --surface: #151922;
+      --orange: #FF6B1A;
+      --teal: #00D4AA;
+      --amber: #FACC15;
+      --sky: #38BDF8;
+      --purple: #A78BFA;
+      --text: #F5F7FB;
+      --muted: #B8C4D9;
+      --border: #3B4762;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: linear-gradient(180deg, #141A29 0%, var(--bg) 52%, #06070B 100%);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 28px 16px 64px;
+    }
+    .container { max-width: 880px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, rgba(255,107,26,0.22), rgba(0,212,170,0.16), rgba(56,189,248,0.14));
+      border: 1.8px solid rgba(255,107,26,0.68);
+      border-radius: 24px;
+      padding: 32px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 18px 42px rgba(0,0,0,0.48);
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .badge {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.45px;
+    }
+    .b-orange { background: rgba(255,107,26,0.2); color: #FF9654; border: 1px solid rgba(255,107,26,0.65); }
+    .b-teal { background: rgba(0,212,170,0.18); color: #2EE8C3; border: 1px solid rgba(0,212,170,0.65); }
+    .b-amber { background: rgba(250,204,21,0.16); color: #FDE047; border: 1px solid rgba(250,204,21,0.6); }
+    .b-sky { background: rgba(56,189,248,0.16); color: #7DD3FC; border: 1px solid rgba(56,189,248,0.6); }
+    h1 { font-size: 30px; font-weight: 900; margin-bottom: 8px; }
+    h1 span { color: var(--orange); }
+    .subtitle { color: var(--muted); font-size: 15px; }
+    .card {
+      background: var(--surface);
+      border: 1.2px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.3);
+    }
+    .card.orange { border-left: 5px solid var(--orange); }
+    .card.teal { border-left: 5px solid var(--teal); }
+    .card.amber { border-left: 5px solid var(--amber); }
+    .card.sky { border-left: 5px solid var(--sky); }
+    .card.purple { border-left: 5px solid var(--purple); }
+    h2 { font-size: 19px; font-weight: 800; margin-bottom: 10px; }
+    .card.orange h2 { color: #FF9654; }
+    .card.teal h2 { color: #2EE8C3; }
+    .card.amber h2 { color: #FDE047; }
+    .card.sky h2 { color: #7DD3FC; }
+    .card.purple h2 { color: #C4B5FD; }
+    p, li { color: var(--muted); font-size: 15px; margin-bottom: 9px; }
+    ul { padding-left: 20px; margin-top: 6px; }
+    strong { color: var(--text); }
+    a { color: var(--teal); text-decoration: none; font-weight: 700; }
+    a:hover { text-decoration: underline; }
+    .footer {
+      text-align: center;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(71,85,115,0.45);
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="badges">
+        <span class="badge b-orange">100% OFFLINE SENSORS</span>
+        <span class="badge b-teal">ZERO CAMERA PERMISSION</span>
+        <span class="badge b-amber">ZERO GPS / LOCATION</span>
+        <span class="badge b-sky">ZERO MICROPHONE</span>
+      </div>
+      <h1>Privacy Policy — Tool<span>Forge</span></h1>
+      <p class="subtitle">
+        <strong>App:</strong> ToolForge: Smart Level &amp; Meter (<code>com.toolforge.smart.level.meter</code>)<br />
+        <strong>Effective Date:</strong> December 15, 2026 &nbsp;•&nbsp; <strong>Contact:</strong> <a href="mailto:tondeapel23@gmail.com">tondeapel23@gmail.com</a>
+      </p>
+    </div>
+
+    <div class="card teal">
+      <h2>1. 100% On-Device Hardware Sensor Processing</h2>
+      <p><strong>ToolForge: Smart Level &amp; Meter</strong> processes all hardware sensor readings locally on your Android device in real time:</p>
+      <ul>
+        <li><strong>Zero Sensitive Permissions:</strong> ToolForge does <strong>not</strong> request Camera, GPS Location, Microphone, Contacts, or Storage permissions. Even the LED Flashlight &amp; SOS Morse tool operates through Android's permission-free <code>CameraManager.setTorchMode</code> API.</li>
+        <li><strong>Local Hardware Sensors Only:</strong> Accelerometer, Magnetometer, Rotation Vector, Ambient Light, and Barometer readings are used strictly on-screen for live measurements (Bubble Level, Compass, Metal Detector, Lux Meter, Vibrometer, Room Rangefinder, Barometer) and are never uploaded or stored on any server.</li>
+        <li><strong>Local Preferences &amp; Saved Rooms:</strong> Your theme, language, ruler calibration, pinned favorites, and saved Room m² projects are stored exclusively in your device's private local preferences.</li>
+      </ul>
+    </div>
+
+    <div class="card orange">
+      <h2>2. Audio Tone Generator &amp; Haptic Feedback</h2>
+      <ul>
+        <li><strong>Synthesized Audio Output Only:</strong> The Frequency Tone Generator (20–18,000 Hz), 165 Hz Water Eject pulse, and 0.0° level beep generate audio output locally using Android's media playback APIs. ToolForge never records audio or accesses your microphone.</li>
+        <li><strong>Haptic Vibration:</strong> Optional short haptic pulses are used solely for tactile feedback on 0.0° level lock, metal detection peaks, and Tally Counter taps.</li>
+      </ul>
+    </div>
+
+    <div class="card amber">
+      <h2>3. Advertising &amp; GDPR / UMP Consent</h2>
+      <p>To keep all 18+ precision tools free without subscriptions, non-intrusive ads are shown only on utility calculator/converter screens — <strong>never overlapping active sensor gauges or measurement screens</strong>.</p>
+      <ul>
+        <li><strong>Google AdMob:</strong> We use the official Google Mobile Ads SDK (<code>play-services-ads</code>). Google may collect limited device identifiers (such as the Advertising ID) and diagnostic data to display and measure ads under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</li>
+        <li><strong>EEA / UK User Messaging Platform (UMP):</strong> Users in the European Economic Area and UK are presented with Google's official UMP consent form to manage ad personalization preferences.</li>
+      </ul>
+    </div>
+
+    <div class="card sky">
+      <h2>4. Data Control &amp; Children's Privacy</h2>
+      <ul>
+        <li><strong>Zero User Accounts:</strong> ToolForge requires no registration, email, or cloud sign-in. You can clear all local settings and saved room calculations anytime via Android App Settings or by uninstalling the app.</li>
+        <li><strong>Children's Privacy:</strong> ToolForge is a general-audience measurement and utility toolbox and does not knowingly collect personal data from children under 13.</li>
+      </ul>
+    </div>
+
+    <div class="card purple">
+      <h2>5. Contact &amp; Support</h2>
+      <p>If you have any questions about this Privacy Policy or ToolForge: Smart Level &amp; Meter, please contact us anytime at <a href="mailto:tondeapel23@gmail.com">tondeapel23@gmail.com</a>.</p>
+    </div>
+
+    <div class="footer">
+      &copy; 2026 ToolForge: Smart Level &amp; Meter &nbsp;•&nbsp; Titanium Precision Offline Toolbox &nbsp;•&nbsp; All Rights Reserved.
+    </div>
+  </div>
+</body>
+</html>
